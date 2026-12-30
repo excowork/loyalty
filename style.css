@@ -1,0 +1,16 @@
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px;background:#e9eff2;color:#263746;font:15px/1.6 'DM Sans',system-ui,sans-serif}
+main{max-width:420px;margin:auto}
+h1{font-size:28px;line-height:1.2}
+input,button{width:100%;font:inherit;padding:13px;border-radius:12px;border:1px solid #c9c5bb;margin-top:10px}
+button{background:#263746;color:#fff;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5}
+.tabs{display:flex;gap:8px}
+.tabs button{background:transparent;color:#263746}
+.tabs button.on{background:#263746;color:#fff}
+.card{background:#263746;color:#f8f5ed;border-radius:20px;padding:22px;margin-top:20px}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}
+.stamps span{aspect-ratio:1;border:2px dashed #9aaebb;border-radius:50%;display:grid;place-items:center}
+.stamps span.filled{background:#f8f5ed;border-style:solid;color:#263746;font-weight:800}
+#msg{font-weight:700;min-height:24px}
+[hidden]{display:none!important}

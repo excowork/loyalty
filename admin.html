@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Excowork Tim</title></head><body><main>
+<h1>Stamp pelanggan</h1>
+<form id="form">
+<input id="pin" type="password" placeholder="PIN tim" required>
+<input id="staff" placeholder="Nama petugas" required>
+<input id="phone" type="tel" placeholder="Nomor HP pelanggan" required>
+<button id="go">Cari pelanggan</button>
+</form>
+<p id="msg" role="status"></p>
+<div class="card" id="card" hidden><b id="who"></b><div class="stamps" id="stamps"></div><div id="note"></div></div>
+<div id="actions" hidden><button id="add">Tambah 1 stamp</button><button id="redeem">Klaim reward</button></div>
+</main>
+<script src="app.js"></script>
+<script>
+let phone = '';
+function reset() { $('card').hidden = $('actions').hidden = true; }
+function send(button, action, done) {
+  run(button, async () => {
+    const c = await api({ action: action, phone: phone, pin: $('pin').value, staff: $('staff').value });
+    showCard(c);
+    $('actions').hidden = false;
+    $('add').hidden = c.stamps >= 5;
+    $('redeem').hidden = c.stamps < 5;
+    $('msg').textContent = done;
+  });
+}
+$('form').onsubmit = e => { e.preventDefault(); reset(); phone = $('phone').value; send($('go'), 'lookup', ''); };
+$('phone').oninput = reset;
+$('add').onclick = () => send($('add'), 'stamp', 'Stamp ditambahkan.');
+$('redeem').onclick = () => send($('redeem'), 'redeem', 'Reward diklaim, stamp kembali ke 0.');
+</script></body></html>

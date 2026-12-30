@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Excowork Loyalty Card</title></head><body><main>
+<b>EXCOWORK</b>
+<h1>Kartu loyalty kamu</h1>
+<div class="tabs"><button id="tabCheck" class="on">Cek kartu</button><button id="tabNew">Daftar baru</button></div>
+<form id="form">
+<input id="name" placeholder="Nama lengkap" maxlength="60" hidden>
+<input id="phone" type="tel" placeholder="Nomor HP" required>
+<button id="go">Lihat kartu saya</button>
+</form>
+<p id="msg" role="status"></p>
+<div class="card" id="card" hidden><b id="who"></b><div class="stamps" id="stamps"></div><div id="note"></div></div>
+</main>
+<script src="app.js"></script>
+<script>
+let mode = 'check';
+function setMode(m) {
+  mode = m;
+  const isNew = m === 'register';
+  $('tabCheck').className = isNew ? '' : 'on';
+  $('tabNew').className = isNew ? 'on' : '';
+  $('name').hidden = !isNew;
+  $('name').required = isNew;
+  $('go').textContent = isNew ? 'Buat kartu' : 'Lihat kartu saya';
+  $('card').hidden = true;
+  $('msg').textContent = '';
+}
+$('tabCheck').onclick = () => setMode('check');
+$('tabNew').onclick = () => setMode('register');
+$('form').onsubmit = e => {
+  e.preventDefault();
+  $('card').hidden = true;
+  run($('go'), async () => {
+    const c = await api({ action: mode, name: $('name').value, phone: $('phone').value });
+    showCard(c);
+    $('msg').textContent = mode === 'register' ? 'Kartu berhasil dibuat.' : '';
+    try { localStorage.setItem('phone', $('phone').value); } catch (e) {}
+  });
+};
+try { $('phone').value = localStorage.getItem('phone') || ''; } catch (e) {}
+</script></body></html>
