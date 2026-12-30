@@ -3,7 +3,7 @@ body{margin:0;min-height:100vh;padding:24px 16px;background:radial-gradient(circ
 main{max-width:420px;margin:auto}
 main>b{letter-spacing:4px;font-size:19px}
 h1{font-size:28px;line-height:1.2;text-align:center}
-h1::before{content:"";display:block;height:110px;margin-bottom:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 110' fill='none' stroke='%23263746' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M28 48h52v24a26 26 0 0 1-52 0z' fill='%23f8f5ed'/%3E%3Cpath d='M80 56h6a11 11 0 0 1 0 22h-8M18 104h74'/%3E%3Cpath d='M42 36c-8-10 8-14 0-26M56 36c-8-10 8-14 0-26M70 36c-8-10 8-14 0-26' stroke='%238da8bc'/%3E%3C/svg%3E") center/contain no-repeat;animation:float 3s ease-in-out infinite}
+h1::before{content:"";display:block;height:110px;margin-bottom:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 110' fill='none' stroke='%23263746' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='24' y='20' width='72' height='56' rx='6' fill='%23f8f5ed'/%3E%3Cpath d='M10 88h100l-6 8H16z' fill='%238da8bc'/%3E%3Cpath d='M48 38l-10 10 10 10M72 38l10 10-10 10' stroke='%238da8bc'/%3E%3C/svg%3E") center/contain no-repeat;animation:float 3s ease-in-out infinite}
 input,button{width:100%;font:inherit;padding:13px;border-radius:12px;border:1px solid #c9c5bb;margin-top:10px}
 button{background:#263746;color:#fff;font-weight:700;cursor:pointer;transition:transform .15s}
 button:active{transform:scale(.97)}
@@ -26,3 +26,7 @@ button:disabled{opacity:.5}
 @keyframes pop{from{transform:scale(0) rotate(-40deg)}}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+/* logo dan foto: upload logo.png dan bg.jpg */
+body{background:linear-gradient(#eef3f5b3,#eef3f5b3),url(bg.jpg) center/cover fixed,#eef3f5}
+main{background:#fffffff0;border-radius:24px;padding:24px 20px}
+main>b{display:block;height:48px;font-size:0;background:url(logo.png) center/contain no-repeat}
