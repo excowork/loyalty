@@ -17,9 +17,9 @@ function showCard(c) {
     if (i <= c.stamps) s.className = 'filled';
     return s;
   }));
-  $('note').textContent = c.stamps >= 5
-    ? 'Selamat, 1x sewa gratis siap diklaim!'
-    : (5 - c.stamps) + ' stamp lagi untuk 1x sewa gratis.';
+    $('note').textContent = c.stamps >= 5
+    ? 'Selamat, kamu dapat gratis Public Reguler 1x! Tunjukkan layar ini ke admin.'
+    : (5 - c.stamps) + ' stamp lagi untuk gratis Public Reguler 1x.';
 }
 
 async function run(button, task) {
