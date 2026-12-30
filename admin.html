@@ -11,7 +11,7 @@
 </form>
 <p id="msg" role="status"></p>
 <div class="card" id="card" hidden><b id="who"></b><div class="stamps" id="stamps"></div><div id="note"></div></div>
-<div id="actions" hidden><button id="add">Tambah 1 stamp</button><button id="redeem">Klaim reward</button></div>
+<div id="actions" hidden><button id="add">Tambah 1 stamp</button><button id="redeem">Pakai 1 reward</button></div>
 </main>
 <script src="app.js"></script>
 <script>
@@ -22,7 +22,7 @@ function send(button, action, done) {
     const c = await api({ action: action, phone: phone, pin: $('pin').value, staff: $('staff').value });
     showCard(c);
     $('actions').hidden = false;
-    $('add').hidden = c.stamps >= 5;
+    $('add').hidden = false;
     $('redeem').hidden = c.stamps < 5;
     $('msg').textContent = done;
   });
@@ -30,5 +30,5 @@ function send(button, action, done) {
 $('form').onsubmit = e => { e.preventDefault(); reset(); phone = $('phone').value; send($('go'), 'lookup', ''); };
 $('phone').oninput = reset;
 $('add').onclick = () => send($('add'), 'stamp', 'Stamp ditambahkan.');
-$('redeem').onclick = () => send($('redeem'), 'redeem', 'Reward diklaim, stamp kembali ke 0.');
+$('redeem').onclick = () => send($('redeem'), 'redeem', '1 reward sudah dipakai.');
 </script></body></html>

@@ -11,15 +11,16 @@ async function api(data) {
 function showCard(c) {
   $('card').hidden = false;
   $('who').textContent = c.name + ' (' + c.id + ')';
+  const sisa = c.stamps % 5;
+  const hadiah = Math.floor(c.stamps / 5);
   $('stamps').replaceChildren(...[1, 2, 3, 4, 5].map(i => {
     const s = document.createElement('span');
-    s.textContent = i <= c.stamps ? '✓' : i;
-    if (i <= c.stamps) s.className = 'filled';
+    s.textContent = i <= sisa ? '✓' : i;
+    if (i <= sisa) s.className = 'filled';
     return s;
   }));
-    $('note').textContent = c.stamps >= 5
-    ? 'Selamat, kamu dapat gratis Public Reguler 1x! Tunjukkan layar ini ke admin.'
-    : (5 - c.stamps) + ' stamp lagi untuk gratis Public Reguler 1x.';
+  $('note').textContent = (hadiah ? '🎉 Reward tersimpan: ' + hadiah + 'x gratis Public Reguler. Tunjukkan ke admin kalau mau dipakai. ' : '')
+    + (5 - sisa) + ' stamp lagi untuk gratis Public Reguler 1x.';
 }
 
 async function run(button, task) {
