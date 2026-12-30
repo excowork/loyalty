@@ -1,16 +1,28 @@
 *{box-sizing:border-box}
-body{margin:0;padding:24px 16px;background:#e9eff2;color:#263746;font:15px/1.6 'DM Sans',system-ui,sans-serif}
+body{margin:0;min-height:100vh;padding:24px 16px;background:radial-gradient(circle at 90% 0,#c9dbe6 0 160px,transparent 161px),radial-gradient(circle at 0 100%,#e9e2d4 0 190px,transparent 191px),#eef3f5;color:#263746;font:15px/1.6 'DM Sans',system-ui,sans-serif}
 main{max-width:420px;margin:auto}
-h1{font-size:28px;line-height:1.2}
+main>b{letter-spacing:4px;font-size:19px}
+h1{font-size:28px;line-height:1.2;text-align:center}
+h1::before{content:"";display:block;height:110px;margin-bottom:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 110' fill='none' stroke='%23263746' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M28 48h52v24a26 26 0 0 1-52 0z' fill='%23f8f5ed'/%3E%3Cpath d='M80 56h6a11 11 0 0 1 0 22h-8M18 104h74'/%3E%3Cpath d='M42 36c-8-10 8-14 0-26M56 36c-8-10 8-14 0-26M70 36c-8-10 8-14 0-26' stroke='%238da8bc'/%3E%3C/svg%3E") center/contain no-repeat;animation:float 3s ease-in-out infinite}
 input,button{width:100%;font:inherit;padding:13px;border-radius:12px;border:1px solid #c9c5bb;margin-top:10px}
-button{background:#263746;color:#fff;font-weight:700;cursor:pointer}
+button{background:#263746;color:#fff;font-weight:700;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.97)}
 button:disabled{opacity:.5}
 .tabs{display:flex;gap:8px}
-.tabs button{background:transparent;color:#263746}
+.tabs button{background:#fff8;color:#263746}
 .tabs button.on{background:#263746;color:#fff}
-.card{background:#263746;color:#f8f5ed;border-radius:20px;padding:22px;margin-top:20px}
+.card{background:linear-gradient(135deg,#263746,#3f5d73);color:#f8f5ed;border-radius:20px;padding:22px;margin-top:20px;animation:up .5s ease-out}
 .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}
 .stamps span{aspect-ratio:1;border:2px dashed #9aaebb;border-radius:50%;display:grid;place-items:center}
-.stamps span.filled{background:#f8f5ed;border-style:solid;color:#263746;font-weight:800}
-#msg{font-weight:700;min-height:24px}
+.stamps span.filled{background:#f8f5ed;border-style:solid;color:#263746;font-weight:800;animation:pop .45s cubic-bezier(.3,1.8,.5,1) backwards}
+.stamps span:nth-child(2){animation-delay:.1s}
+.stamps span:nth-child(3){animation-delay:.2s}
+.stamps span:nth-child(4){animation-delay:.3s}
+.stamps span:nth-child(5){animation-delay:.4s}
+.card:has(span.filled:nth-child(5))::after{content:"🎉 🎁 🎉";display:block;text-align:center;font-size:32px;margin-top:10px;animation:float 1.2s ease-in-out infinite}
+#msg{font-weight:700;min-height:24px;text-align:center}
 [hidden]{display:none!important}
+@keyframes float{50%{transform:translateY(-7px)}}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
