@@ -30,3 +30,4 @@ button:disabled{opacity:.5}
 body{background:linear-gradient(#eef3f5b3,#eef3f5b3),url(bg.jpg) center/cover fixed,#eef3f5}
 main{background:#fffffff0;border-radius:24px;padding:24px 20px}
 main>b{display:block;height:48px;font-size:0;background:url(logo.png) center/contain no-repeat}
+main>b{height:90px;background-size:320px auto}
